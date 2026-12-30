@@ -1,0 +1,327 @@
+\documentclass[11pt]{amsart}
+\usepackage[margin=1.15in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,microtype}
+\usepackage{array,booktabs,longtable}
+\usepackage{tikz}
+\usepackage[hidelinks]{hyperref}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\numberwithin{equation}{section}
+\setlength{\emergencystretch}{3em}
+
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\Pp}{\mathbb{P}}
+\newcommand{\Ee}{\mathbb{E}}
+\newcommand{\Pa}{\mathbf{P}}
+\newcommand{\Ea}{\mathbf{E}}
+\newcommand{\F}{\mathcal{F}}
+
+\title[Speed at the critical trapping parameter]{Two-site traps and the speed of walks\\ in Dirichlet environment at the critical parameter}
+\author{Yitzchak Shmalo}
+\thanks{Einstein Institute of Mathematics and the Rachel and Selim Benin School of Computer Science and Engineering, The Hebrew University of Jerusalem, Jerusalem, Israel. Work done while in research partnership with Axia (BRAG Research Partnership). \textit{E-mail}: \texttt{yitzchak.shmalo@mail.huji.ac.il}}
+\subjclass[2020]{60K37, 60K35}
+\keywords{random walk in random environment, Dirichlet environment, traps, speed, sub-ballistic walk}
+\date{December 2026}
+
+\begin{document}
+
+\begin{abstract}
+Walks in an i.i.d.\ Dirichlet environment on $\Z^d$ have zero speed when the trapping parameter $\kappa$ of a pair of neighbours is at most one. Let $d\ge2$, $\kappa=1$, let the drift of the weights be nonzero, and reflect the coordinates so that it is nonnegative. We give an explicit constant $C$, a finite sum of products of Gamma functions, such that $x_1+\dots+x_d$ along the walk stays almost surely below $(1/(2C)+o(1))\,n/\log n$ up to time $n$. The order of this bound is known from earlier work, and the point is the constant. When all weights are multiplied by $\lambda>1$, so that $\kappa=\lambda$, the speed measured by the same sum is at most $(1/(2C)+o(1))(\lambda-1)$ as $\lambda\downarrow1$, and the two regimes are joined by a bound in the window where $(\lambda-1)\log n$ converges. In the plane the constant is improved by counting the traps which the walk meets during its first stay on two neighbouring diagonal lines. In dimension $d\ge3$ the result bounds the constant in the limit theorem of Poudevigne at $\kappa=1$.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction}
+
+Let $d\ge2$ and let $e_1,\dots,e_d$ be the unit vectors of $\Z^d$. Give the direction $e_i$ a weight $\alpha_i>0$ and the direction $-e_i$ a weight $\beta_i>0$. At each vertex draw the vector of transition probabilities to the $2d$ neighbours from the Dirichlet law with these weights, independently over the vertices. We write $\Pp$, $\Ee$ for the law of this environment $\omega$, $P^\omega$ for the law of the walk $(X_n)$ from $0$ in a fixed environment, and $\Pa=\Ee P^\omega$ for the annealed law. Put
+\[
+ s_i=\alpha_i+\beta_i,\qquad S=\sum_{i=1}^d s_i,\qquad \kappa=2S-\max_is_i,\qquad \delta=(\alpha_i-\beta_i)_{1\le i\le d}.
+\]
+The exit time from a pair of neighbouring vertices has a finite mean for every such pair exactly when $\kappa>1$, and $\kappa$ governs the speed. Tournier \cite[Proposition~11]{Tou} proved that the speed vanishes when $\kappa\le1$; see also \cite[Proposition~2]{ST}. If $\delta\ne0$ the walk is transient and has asymptotic direction $\delta/|\delta|$ in every dimension \cite{STrev,Tdir}, \cite[Theorem~1]{ST}. For $d\ge3$ much more is known. The speed is nonzero exactly when $\kappa>1$ and $\delta\ne0$ \cite{Sab13}, \cite[Theorem~5]{ST}; if $\kappa\le1$, then $|X_n\cdot e_i|=n^{\kappa+o(1)}$ in probability for every $i$ with $\delta_i\ne0$ (Bouchet \cite{Bou}); and at $\kappa=1$ Poudevigne \cite[Theorem~2]{Pou} proved that
+\begin{equation}\label{pou}
+ \frac{\log n}{n}\,X_n\longrightarrow c_3\,\delta\qquad\text{in $\Pa$-probability}
+\end{equation}
+for a constant $c_3>0$. In the plane it is conjectured that the speed is positive for all $\kappa>1$ with $\delta\ne0$ \cite[Section~4]{ST}. There, Bouchet, Ram\'irez and Sabot \cite[Theorem~5 and Remark~9]{BRS} proved ballisticity when $\kappa>1$ and one of the four weights is small enough, depending on the other three. Perrel and Sabot \cite{PS} construct an invariant measure for the environment seen from the walk under Sznitman's condition $(T')$, for $\kappa>1$, or for an accelerated walk otherwise. The theorems of \cite{Bou,Pou} are stated for $d\ge3$. Explicit bounds on the speed are due to Enriquez and Sabot \cite{ES} and Tournier \cite{Tou}, under conditions on the drift which force $\kappa>1$.
+
+The bounds below hold for every $d\ge2$ and come from one inequality. After reflecting coordinates we may assume $\alpha_i\ge\beta_i$ for all $i$. Put $h(x)=x_1+\dots+x_d$, let $T_L$ be the first time at which $h(X_n)=L$, and $M_n=\max_{t\le n}h(X_t)$. Each step changes $h$ by one, so $T_L$ equals $L$ plus twice the number of steps down made before $T_L$. When the walk first reaches level $k$, all vertices of level at least $k$ are unexplored, and the steps down made back and forth across the edges from the entrance point to level $k+1$ can be counted with an exact law. Let $Z_{k,i}$ be the count for the edge in direction $e_i$, and let $Y_k$ be the sum of these counts over the set $I$ of the axes with the largest $\alpha_i+\beta_i$. Then $Y_0,Y_2,Y_4,\dots$ are independent, so are $Y_1,Y_3,\dots$, and
+\begin{equation}\label{key}
+ T_L\ge L+2\sum_{k=0}^{L-2}Y_k,\qquad \sum_{i\in I}\Pa(Z_{k,i}\ge r)\sim\frac{C}{r}\quad(\kappa=1,\ r\to\infty).
+\end{equation}
+Bounding hitting times from below by one trapping edge at every other level is how Bouchet obtains the polynomial order for $d\ge3$ \cite[proof of Theorem~6]{Bou}, following Tournier's proof that the speed vanishes \cite[Proposition~11]{Tou}. Here the traps are used at every level, on all edges which carry a strongest trap, with the returns through neighbouring vertices included, and the constant is kept.
+
+The order $n/\log n$ of these bounds is not new. For $d\ge3$ it is contained in \eqref{pou}, and in every $d\ge2$ it follows from the two-site inequality of \cite[proof of Theorem~6]{Bou} applied to the levels of $h$, since at $\kappa=1$ the exit times used there have tails of order $1/r$. What is new here is the explicit constant, the bound on $h(v_\lambda)$ as $\lambda\downarrow1$, the bound in the crossover window and, in the plane, the improvement by first visits.
+
+To state the constant, set
+\[
+ F_j=\frac{\Gamma(S)\,\Gamma(S-s_j)}{\Gamma(S-\alpha_j)\,\Gamma(S-\beta_j)},\qquad
+ K_i=\frac{\Gamma(S)^2}{\Gamma(\alpha_i)\,\Gamma(\beta_i)}\prod_{j\ne i}F_j^2,\qquad
+ C=\sum_{i\in I}K_i,
+\]
+where, as above, $I=\{i:s_i=\max_js_j\}$ is the set of the axes on which the strongest traps lie. For $\lambda>0$ let $\Pa_\lambda$ be the annealed law with all weights multiplied by $\lambda$; its trapping parameter is $\lambda\kappa$. For $\lambda>1$ let $v_\lambda$ be the almost sure limit of $X_n/n$, which exists by \cite{SZ,Zer}; its coordinates are nonnegative. Put $\Phi(u)=(1-e^{-u})/u$ and $\Phi(0)=1$.
+
+\begin{theorem}\label{main}
+Let $d\ge2$, $\alpha_i\ge\beta_i$ with $\delta\ne0$, and $\kappa=1$.
+\begin{enumerate}
+\item[(a)] $\Pa_1$-almost surely, $\displaystyle\limsup_{n\to\infty}\frac{M_n\log n}{n}\le\frac1{2C}$.
+\item[(b)] $\displaystyle\limsup_{\lambda\downarrow1}\frac{h(v_\lambda)}{\lambda-1}\le\frac1{2C}$.
+\item[(c)] Let $(\lambda_n-1)\log n\to u\in\mathbb R$ and $A>1/(2C\,\Phi(u))$. There are $c,\gamma>0$ such that for all large $n$,
+\[
+ \Pa_{\lambda_n}\Bigl(M_n>\frac{An}{\log n}\Bigr)\le e^{-cn^{\gamma}} .
+\]
+Consequently $\limsup_n n^{-1}(\log n)\,\Ea_{\lambda_n}M_n\le1/(2C\Phi(u))$.
+\end{enumerate}
+\end{theorem}
+
+For $\lambda>1$ there is also a bound which does not require $\lambda$ to be close to one, namely $h(v_\lambda)\le(1+2m(\lambda))^{-1}$ with an explicit series $m(\lambda)$; see \eqref{m}. Since $h(X_n)\le M_n$, comparing (a) with \eqref{pou} gives the following.
+
+\begin{corollary}\label{cor}
+Let $d\ge3$, $\alpha_i\ge\beta_i$ with $\delta\ne0$, and $\kappa=1$. The constant in \eqref{pou} satisfies $c_3\sum_i\delta_i\le 1/(2C)$.
+\end{corollary}
+
+In the plane the lines $h=k$ and $h=k+1$ carry a path, and the walk stays on this path for a while after $T_k$. Every vertex which it visits there for the first time is the end of a new pair of neighbours, and the trap on this pair can be counted as well. Counting the pairs met in the first $N$ steps gives constants $C=C_0\le C_1\le C_2\le\dots$, defined in Section~\ref{sec:plane}.
+
+\begin{theorem}\label{plane}
+If $d=2$, then under the assumptions of Theorem~\ref{main} the statements \textup{(a)--(c)} hold with $C$ replaced by $C_N$, for every $N\ge0$.
+\end{theorem}
+
+For example, take $(\alpha_1,\alpha_2)=(2/9,2/9)$ and $(\beta_1,\beta_2)=(1/9,1/9)$, so that $S=2/3$ and $\kappa=1$. Then
+\[
+ \frac1{2C}=\frac{3\,\Gamma(1/9)\,\Gamma(2/9)}{16\,\Gamma(2/3)^2\sin^2(4\pi/9)}=3.690134\dots,
+\qquad
+ \frac1{2C_{14}}=2.395849\dots
+\]
+Hence almost surely $M_n\le2.39585\,n/\log n$ for all large $n$. These are upper bounds only. Neither a lower bound of order $n/\log n$ nor the value of the limit, if it exists, follows from them.
+
+Section~\ref{sec:count} computes the law of one count. Section~\ref{sec:speed} turns such counts into the three speed bounds and proves Theorem~\ref{main}. Section~\ref{sec:plane} proves Theorem~\ref{plane} and evaluates the constants, and Section~\ref{sec:open} lists open questions.
+
+\section{The law of a count}\label{sec:count}
+
+The counts in \eqref{key} are numbers of round trips across one edge. Their law is a product of two moments, one for each end of the edge.
+
+We write $f\sim g$ when $f/g\to1$. We use $(a)_r=\Gamma(a+r)/\Gamma(a)$ and, for $t>c+c'$, Gauss's value
+\[
+ F(c,c',t)=\sum_{m\ge0}\frac{(c)_m(c')_m}{(t)_m\,m!}=\frac{\Gamma(t)\,\Gamma(t-c-c')}{\Gamma(t-c)\,\Gamma(t-c')} .
+\]
+
+\begin{lemma}\label{moment}
+Let $(U,(W_j)_{j\in J})$ be the first coordinates of a Dirichlet vector with parameters $a$, $(c_j)_{j\in J}$ and total weight $S$, where $J$ is finite, and let $B_j$ have the $\mathrm{Beta}(c_j',t_j-c_j')$ law, all of $B_j$, $j\in J$, and $(U,W)$ being independent. Let $p=U/(1-\sum_jW_jB_j)$. Then $\Ee[p^r]=\frac{(a)_r}{(S)_r}H_r$ for every integer $r\ge0$, where
+\[
+ H_r=\sum_{m\in\mathbb N^J}\frac{(r)_{|m|}}{(S+r)_{|m|}}\prod_{j\in J}\frac{(c_j)_{m_j}(c_j')_{m_j}}{(t_j)_{m_j}\,m_j!},\qquad |m|=\sum_jm_j .
+\]
+If $t_j>c_j+c_j'$ for all $j$, then $H_r$ increases to $\prod_jF(c_j,c_j',t_j)$ as $r\to\infty$.
+\end{lemma}
+
+\begin{proof}
+Expand
+\[
+ \Bigl(1-\sum_jW_jB_j\Bigr)^{-r}=\sum_{m}\frac{(r)_{|m|}}{\prod_jm_j!}\prod_j(W_jB_j)^{m_j},
+\]
+and use
+\[
+ \Ee\Bigl[U^r\prod_jW_j^{m_j}\Bigr]=\frac{(a)_r\prod_j(c_j)_{m_j}}{(S)_{r+|m|}},\quad
+ \Ee B_j^{m_j}=\frac{(c_j')_{m_j}}{(t_j)_{m_j}},\quad (S)_{r+|m|}=(S)_r(S+r)_{|m|} .
+\]
+All terms are nonnegative. The ratio $(r)_{|m|}/(S+r)_{|m|}$ increases to one as $r\to\infty$, so monotone convergence gives the last assertion.
+\end{proof}
+
+Let $k\ge0$ and let $o=X_{T_k}$. No step has been made before $T_k$ from a vertex of level $h\ge k$. Let $y_i=o+e_i$. Fix $i$, and let $D_i(o)$ consist of the edge $\{o,y_i\}$, the edges from $o$ to the other vertices $y_j=o+e_j$, and the edges from $y_i$ to the vertices $z_j=y_i-e_j$, $j\ne i$; see Figure~\ref{fig:star}. These $2d$ vertices are distinct and lie on the levels $k$ and $k+1$. Let $Z_{k,i}$ be the number of steps from $y_i$ to $o$ which the walk makes after $T_k$ and before its first step which is not along an edge of $D_i(o)$.
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[scale=1.05]
+\node[circle,fill,inner sep=1.8pt,label=below:$o$] (o) at (0,0) {};
+\node[circle,fill,inner sep=1.8pt,label=above:$y_i$] (y) at (3,1.2) {};
+\node[circle,fill,inner sep=1.5pt,label=above:$y_j$] (w) at (-1.3,1.2) {};
+\node[circle,fill,inner sep=1.5pt,label=above:$y_l$] (w2) at (0.3,1.2) {};
+\node[circle,fill,inner sep=1.5pt,label=below:$z_j$] (z) at (2.6,0) {};
+\node[circle,fill,inner sep=1.5pt,label=below:$z_l$] (z2) at (4.3,0) {};
+\draw[very thick] (o)--(y);
+\draw (w)--(o)--(w2);
+\draw (z)--(y)--(z2);
+\draw[dashed] (-2.2,0)--(5.2,0) node[right] {$h=k$};
+\draw[dashed] (-2.2,1.2)--(5.2,1.2) node[right] {$h=k+1$};
+\end{tikzpicture}
+\caption{The edges $D_i(o)$ for $d=3$. The count $Z_{k,i}$ is the number of crossings from $y_i$ to $o$ before the walk leaves these edges.}
+\label{fig:star}
+\end{figure}
+
+\begin{lemma}\label{count}
+Conditionally on the walk up to time $T_k$, the variable $Z_{k,i}$ satisfies
+\[
+ \Pa(Z_{k,i}\ge r)=\frac{(\alpha_i)_r(\beta_i)_r}{(S)_r^2}\,H_{i,r}\,\widetilde H_{i,r},
+\]
+where $H_{i,r}$ and $\widetilde H_{i,r}$ are the sums of Lemma~\ref{moment} with $J=\{j\ne i\}$, $t_j=S$, and $(c_j,c_j')=(\alpha_j,\beta_j)$, respectively $(\beta_j,\alpha_j)$. Both increase to $\prod_{j\ne i}F_j$.
+\end{lemma}
+
+\begin{proof}
+The environment at the vertices of level at least $k$ is independent of the path up to $T_k$ and has its original law. In a fixed environment, the walk from $o$ which uses only edges of $D_i(o)$ moves to some $y_j$, $j\ne i$, and back any number of times and then steps to $y_i$, with total probability
+\[
+ p=\frac{\omega(o,y_i)}{1-\sum_{j\ne i}\omega(o,y_j)\,\omega(y_j,o)} .
+\]
+Starting from $y_i$ it returns to $o$ in the same way with the probability $q$ obtained by exchanging $o$, $y_j$ with $y_i$, $z_j$. By the Markov property $P^\omega(Z_{k,i}\ge r)=(pq)^r$. The variables $p$ and $q$ use the transition probabilities of disjoint sets of vertices, so they are independent. At $o$ the step to $y_i$ has weight $\alpha_i$ and the step to $y_j$ weight $\alpha_j$, and the step from $y_j$ to $o$ has weight $\beta_j$. At $y_i$ the step to $o$ has weight $\beta_i$, the step to $z_j$ weight $\beta_j$, and the step back from $z_j$ weight $\alpha_j$. Apply Lemma~\ref{moment} to $p$ and to $q$. Here $S-\alpha_j-\beta_j=S-s_j>0$ because $d\ge2$, and $F(\alpha_j,\beta_j,S)=F_j$.
+\end{proof}
+
+With all weights multiplied by $\lambda$, the sums $H_{i,r}$ and $\widetilde H_{i,r}$ are continuous in $\lambda$, increase in $r$, and their limits are continuous. By Dini's theorem the convergence is uniform for $\lambda\in[1/2,3/2]$. Since also $(a\lambda)_r/(S\lambda)_r=\Gamma(\lambda S)\Gamma(\lambda a)^{-1}r^{-\lambda(S-a)}(1+o(1))$ uniformly, Lemma~\ref{count} gives, as $r\to\infty$ and uniformly in $\lambda$,
+\begin{equation}\label{tail}
+ \Pa_\lambda(Z_{0,i}\ge r)=K_i(\lambda)\,r^{-\lambda(2S-s_i)}\,(1+o(1)),
+\end{equation}
+where $K_i(\lambda)$ is $K_i$ for the weights multiplied by $\lambda$. Recall that $2S-s_i\ge\kappa=1$, with equality exactly for $i\in I$.
+
+\section{From counts to speed}\label{sec:speed}
+
+Let $\F_n$ be generated by $X_0,\dots,X_n$, and let $q_0$ be a fixed integer. Suppose that for every $k\ge0$ we have variables $Z_{k,1},\dots,Z_{k,q_0}$ with values in $\{0,1,\dots\}$, and put $Y_k=\sum_mZ_{k,m}$. Assume the following.
+\begin{itemize}
+\item[(H1)] $T_L\ge L+2\sum_{k=0}^{L-2}Y_k$ for every $L\ge2$.
+\item[(H2)] $(Z_{k,m})_m$ is determined by the walk up to time $T_{k+2}$, and conditionally on $\F_{T_k}$ it has the law of $(Z_{0,m})_m$.
+\item[(H3)] $r^{\lambda}\sum_m\Pa_\lambda(Z_{0,m}\ge r)\to c_*>0$ as $r\to\infty$ and $\lambda\to1$ jointly, and $m(\lambda)=\Ea_\lambda Y_0$ is finite for every $\lambda>1$.
+\end{itemize}
+
+\begin{proposition}\label{speed}
+Suppose $\delta\ne0$, $\alpha_i\ge\beta_i$, and \textup{(H1)--(H3)}. Then \textup{(a)--(c)} of Theorem~\ref{main} hold with $C=c_*$, and $h(v_\lambda)\le(1+2m(\lambda))^{-1}$ for $\lambda>1$.
+\end{proposition}
+
+\begin{proof}
+For every $\lambda>0$ the walk is transient in the direction of $(1,\dots,1)$, since $\lambda\sum_i\delta_i>0$ \cite[Theorem~1]{ST}, so every $T_k$ is finite. By (H2) the variables $Y_0,Y_2,\dots$ are independent with the law of $Y_0$, and so are $Y_1,Y_3,\dots$
+
+Let $\lambda>1$. The strong law of large numbers for the two sequences and (H1) give $\liminf T_L/L\ge1+2m(\lambda)$. Since $T_{M_n}\le n$ and $M_n\to\infty$, we get $\limsup M_n/n\le(1+2m(\lambda))^{-1}$, which bounds $h(v_\lambda)$. By (H3), $(\lambda-1)m(\lambda)=(\lambda-1)\sum_{r\ge1}\sum_m\Pa_\lambda(Z_{0,m}\ge r)\to c_*$ as $\lambda\downarrow1$, because $(\lambda-1)\sum_{r\ge r_0}r^{-\lambda}\to1$ for every fixed $r_0$. This gives (b).
+
+For (c) let $L=\lfloor An/\log n\rfloor$, fix $\theta\in(0,1)$ and put $t=\lfloor L^\theta\rfloor$ and $\widehat Y_k=\sum_m\min(Z_{k,m},t)$. Since $(\lambda_n-1)\log L\to u$,
+\[
+ \Ea_{\lambda_n}\widehat Y_0=\sum_{r\le t}\sum_m\Pa_{\lambda_n}(Z_{0,m}\ge r)=(c_*+o(1))\sum_{r\le t}r^{-\lambda_n}
+ =(c_*g(\theta)+o(1))\log L,
+\]
+where $g(\theta)=\int_0^\theta e^{-us}\,ds$. As $g(1)=\Phi(u)$ and $2c_*\Phi(u)>1/A$, we may take $\theta$ so close to one that $2c_*g(\theta)>1/A$. Also $\widehat Y_0\le q_0t$, and
+\[
+ \Ea_{\lambda_n}\widehat Y_0^2\le q_0\sum_m\sum_{r\le t}(2r-1)\,\Pa_{\lambda_n}(Z_{0,m}\ge r)\le c_1t ,
+\]
+since $|\lambda_n-1|\log t$ is bounded. If $M_n>An/\log n$, then $T_L\le n$, and by (H1) $2\sum_{k\le L-2}\widehat Y_k\le n$. Here $n\le(1+o(1))A^{-1}L\log L$, while the mean of the left side is $(2c_*g(\theta)+o(1))L\log L$. So for some $\eta>0$ one of the two sums over even and over odd $k$ falls short of its mean by at least $\eta L\log L$. These are sums of fewer than $L$ independent variables, bounded by $q_0t$, with variance at most $c_1t$. Bernstein's inequality bounds the probability by $2\exp(-c_2L^{1-\theta}\log L)$, which gives the first statement of (c) with any $\gamma<1-\theta$. The second follows from it and $M_n\le n$.
+
+For (a) take $\lambda_n=1$ for all $n$, so that $u=0$. The bounds in (c) are summable, so almost surely $M_n\le An/\log n$ for all large $n$, for each fixed $A>1/(2c_*)$. Let $A$ decrease to $1/(2c_*)$ along a sequence.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{main}]
+Apply Proposition~\ref{speed} to $Y_k=\sum_{i\in I}Z_{k,i}$, so that $q_0=|I|$. For (H1): the edges $\{o,y_i\}$ with $o=X_{T_k}$ join level $k$ to level $k+1$, so for different pairs $(k,i)$ they are different, and the steps counted by $Z_{k,i}$ are different steps down. All of them are made before the walk reaches level $k+2$, hence before $T_L$ when $k\le L-2$. The same remark shows the first part of (H2), and the second is in the proof of Lemma~\ref{count}, since the rows used lie on levels at least $k$. Finally (H3) with $c_*=C$ follows from \eqref{tail}, and $m(\lambda)$ is finite for $\lambda>1$ because $\lambda(2S-s_i)\ge\lambda>1$.
+\end{proof}
+
+Explicitly, by Lemma~\ref{count} with all weights multiplied by $\lambda$,
+\begin{equation}\label{m}
+ m(\lambda)=\sum_{i\in I}\sum_{r\ge1}\frac{(\lambda\alpha_i)_r(\lambda\beta_i)_r}{(\lambda S)_r^2}\,H_{i,r}(\lambda)\,\widetilde H_{i,r}(\lambda).
+\end{equation}
+
+\begin{proof}[Proof of Corollary~\ref{cor}]
+Let $A>1/(2C)$. By Theorem~\ref{main}(a), $\Pa(h(X_n)>An/\log n)\to0$. With \eqref{pou} this gives $c_3h(\delta)\le A$.
+\end{proof}
+
+\section{First visits in the plane}\label{sec:plane}
+
+Let $d=2$. The vertices of the levels $k$ and $k+1$, with the lattice edges between them, form a path infinite in both directions,
+\[
+ \dots,\ o-e_1+e_2,\ o+e_2,\ o,\ o+e_1,\ o+e_1-e_2,\ \dots
+\]
+with horizontal and vertical edges alternating. Consider the walk from $T_k$ until it leaves the two levels. A \emph{mark} consists of a time $t$, the vertex $x=X_t$, and a neighbour $y$ of $x$ on the path. There are two marks at $t=T_k$, with $x=o$. There is one more mark each time the walk, still on the two levels and with $t\le T_k+N$, visits a vertex $x\ne o$ for the first time; then $y$ is the neighbour of $x$ farther from $o$. Let $w$ be the other neighbour of $x$ and $z$ the other neighbour of $y$. The count $Z$ of the mark is the number of steps from $y$ to $x$ made after $t$ and before the first step which is not along an edge of the path $w,x,y,z$. Each edge of the two levels is marked at most once, and there are at most $N+2$ marks. For the two marks at $o$ the count is $Z_{k,1}$ or $Z_{k,2}$.
+
+At a mark with $x\ne o$ the walk has just stepped from $w$ to $x$ for the first time, and no step has been made from $x$, $y$ or $z$. Let $n$ be the number of earlier steps made from $w$. All of them went to the other neighbour of $w$ on the path, because $x$ had not been visited. Let $a,b$ be the weights of the steps $x\to y$ and $y\to x$, and $c,c'$ those of $x\to w$ and $w\to x$. Since the rows stay independent given the walk and are Dirichlet with the weights increased by the numbers of steps taken, $\omega(w,x)$ has the $\mathrm{Beta}(c'+1,S+n-c')$ law given $\F_t$. Lemma~\ref{moment} with $J$ a single index, used as in Lemma~\ref{count}, gives $\Pa(Z\ge r\mid\F_t)$ as $(a)_r(b)_r(S)_r^{-2}$ times two sums, which increase to $F(c,c'+1,S+n+1)$ and $F_j$, where $j$ is the axis of the edge $\{x,w\}$. Hence
+\[
+ \Pa(Z\ge r\mid\F_t)\sim \varrho\,K_i\,r^{-(2S-s_i)},
+\]
+where $i$ is the axis of $\{x,y\}$ and
+\begin{equation}\label{rho}
+ \varrho=\frac{F(c,c'+1,S+n+1)}{F(c,c',S)}=\frac{(S)_{n+1}\,(S-c-c')_n}{(S-c)_{n+1}\,(S-c')_n}.
+\end{equation}
+Put $\varrho=1$ for the two marks at $o$, and
+\[
+ C_N=\sum_{i\in I}K_i\,R_{N,i},\qquad R_{N,i}=\Ea_1\Bigl[\sum\varrho\Bigr],
+\]
+the last sum being over the marks of $T_0=0$ whose edge $\{x,y\}$ lies on the axis $i$. Then $C_0=C$ and $C_N$ is nondecreasing in $N$.
+
+\begin{proof}[Proof of Theorem~\ref{plane}]
+Number the marks of $T_k$ by their times, so that $q_0=N+2$, and let $Y_k$ be the sum of the counts of the marks on the axes in $I$; a number with no such mark has count zero. We check the assumptions of Proposition~\ref{speed}. Between two counted steps from $y$ to $x$ the walk goes from $x$ to $y$, and one of these two moves is a step down. So each counted round trip contains a step down on the edge $\{x,y\}$. Different marks have different edges, and different $k$ use different pairs of levels. A count ends when the walk leaves the two levels at the latest, hence before $T_{k+2}$. This gives (H1) and (H2). For (H3), there are finitely many possible histories up to a mark, their probabilities are continuous in $\lambda$, and for each of them the asymptotics above hold with exponent $\lambda(2S-s_i)$, uniformly in $\lambda\in[1/2,3/2]$ by Dini's theorem. Note that in $\Pa_\lambda$ the weights are multiplied by $\lambda$ and the numbers of steps are not. So $c_*=C_N$. For $\lambda>1$ all exponents exceed one.
+\end{proof}
+
+\subsection*{The example}
+Take the weights $(2/9,2/9)$ and $(1/9,1/9)$. Both axes belong to $I$, $F_1=F_2=2\sin(4\pi/9)/\sqrt3$, and $K_1=K_2$, which gives the formula for $1/(2C)$ in the introduction. The number $R_N=R_{N,1}+R_{N,2}$ is a finite sum of rationals over the walks of at most $N$ steps on the path. For instance
+\[
+ R_{14}=\frac{2134616784980093300351655991}{692958430992387399840000000}.
+\]
+Table~\ref{tab} lists $1/(2C_N)$, rounded upwards, and, for some $\lambda>1$, upper bounds for the bound $(1+2m_N(\lambda))^{-1}$ on $h(v_\lambda)$ of Proposition~\ref{speed}, where $m_N(\lambda)=\Ea_\lambda Y_0$ for the $Y_0$ in the proof of Theorem~\ref{plane}. The entries for $\lambda>1$ are computed from lower bounds for $m_N(\lambda)$: the sums $H_r$ are cut after $17$ terms, the terms $r\le64$ are added, and for $r>64$ the factors $H_r$ are replaced by those at $r=65$ and $(\lambda\alpha)_r(\lambda\beta)_r/(\lambda S)_r^2$ by the smaller quantity $\frac{\Gamma(\lambda S)^2}{\Gamma(\lambda\alpha)\Gamma(\lambda\beta)}(r+\lambda S)^{-\lambda}$, which follows from the log-convexity of $\Gamma$ since $0<\lambda(S-\alpha),\lambda(S-\beta)<1$.
+
+\begin{table}[ht]
+\centering
+\begin{tabular}{@{}lccccc@{}}
+\toprule
+ & $1/(2C_N)$ & $\lambda=1.01$ & $\lambda=1.05$ & $\lambda=1.1$ & $\lambda=1.25$\\
+\midrule
+$N=0$ & $3.690135$ & $0.038372$ & $0.161276$ & $0.268911$ & $0.448227$\\
+$N=2$ & $2.487732$ & & & &\\
+$N=6$ & $2.409618$ & & & &\\
+$N=14$ & $2.395850$ & $0.025906$ & $0.113695$ & $0.197214$ & $0.352420$\\
+\bottomrule
+\end{tabular}
+\caption{Upper bounds for the example: the constant in Theorem~\ref{plane}, and the speed $h(v_\lambda)$.}
+\label{tab}
+\end{table}
+
+\section{Open questions}\label{sec:open}
+
+\begin{enumerate}
+\item Let $d=2$, $\kappa=1$ and $\delta\ne0$. Does $(\log n/n)X_n$ converge in probability to a nonzero limit, as in \eqref{pou}? Is there at least $c>0$ such that $\Pa(h(X_n)\ge cn/\log n)\to1$? The inequality (H1) bounds $T_L$ from below only. A bound from above has to control all the other time, including the backtracking of the walk. For $d\ge3$ this is done in \cite{Bou,Pou} with an invariant measure for an accelerated walk; in the plane such a measure is known under condition $(T')$ \cite{PS}.
+\item Let $d\ge3$. Is there an explicit formula for the constant $c_3$ of \eqref{pou}? Corollary~\ref{cor} counts only the traps on the edges from the first vertex reached on a level to the next level. A trap met elsewhere or later does not enter. The marks of Section~\ref{sec:plane} use that for $d=2$ the two levels carry a path. A trap met after the walk has left the two levels is not tied to one level: the rows around it need not be fresh, and neither Lemma~\ref{count} nor the independence in (H2) is available for it.
+\item Does $h(v_\lambda)/(\lambda-1)$ converge as $\lambda\downarrow1$, and for $d\ge3$ is the limit equal to $c_3\sum_i\delta_i$? A lower bound on $h(v_\lambda)$ needs an upper bound on the mean time between regenerations, and (H1) gives none. For $d=2$ already $\liminf h(v_\lambda)/(\lambda-1)>0$ would give positive speed for all $\lambda>1$ close to one.
+\end{enumerate}
+
+\section*{Acknowledgments and funding}
+The author directed the work and is responsible for the content of the paper and for decisions concerning its dissemination. The research presented in this paper was supported by the European Research Council (ERC) under the European Union's Horizon Europe research and innovation program (grant agreement No.~101041711), by Convex Nexus Capital, by the Israel Science Foundation (ISF Grant 4101/25), and by Axia through the BRAG Research Partnership. Computational resources were provided in part by Google Cloud through its education credits program (credit 530550103).
+
+This work is part of a research program on mathematical research by AI agents, in which OpenAI Codex and Claude agents work with the Brain framework~\cite{BrainFramework} and with Math Brain~\cite{MathBrainRepo}, a shared memory of claims, proofs, failed attempts and methods described in~\cite{MathBrainPaper}.
+
+\section*{Data availability}
+The program \texttt{check.py} which accompanies the paper recomputes $R_N$ in exact rational arithmetic and the constants $1/(2C_N)$ with an error bound for the Gamma function, evaluates the table, and tests Lemma~\ref{count}, the counting rule of Section~\ref{sec:plane} and the inequality in (H1) by sampling. The proofs do not depend on the sampling.
+
+\section*{Competing interests}
+The author holds equity in Convex Nexus Capital and has a management role there. This entity is included in the funding declaration above.
+
+\section*{Declaration of generative AI and AI-assisted technologies}
+An OpenAI Codex agent found the argument for the plane with marks at first visits, including the crossover bound, and evaluated the example at $N=14$. Two further AI agents checked that argument and the constant. An agent running Anthropic's Claude (model Claude Sonnet 5.6) formulated and proved Theorem~\ref{main} in every dimension, recomputed the constants with a separately written program, and wrote the text. A second agent running Claude (model Claude Sonnet 5.6) refereed the draft. Directional transience is due to Sabot and Tournier \cite{STrev}. The asymptotic direction and the zero speed for $\kappa\le1$ are due to Tournier \cite{Tdir,Tou}. The laws of large numbers are due to Sznitman and Zerner \cite{SZ,Zer}. The method of bounding hitting times by traps at alternate levels is Bouchet's \cite{Bou}, after Tournier \cite{Tou}. The limit theorem \eqref{pou} is Poudevigne's \cite{Pou}, and the survey \cite{ST} collects these results. Those results are theirs. No formal proof system was used, and no person has refereed the proofs.
+
+\begin{thebibliography}{99}
+\bibitem{Bou} \'E.~Bouchet, \emph{Sub-ballistic random walk in Dirichlet environment}, Electron. J. Probab. \textbf{18} (2013), 1--25. \href{https://arxiv.org/abs/1205.5709}{arXiv:1205.5709}. Numbering refers to the arXiv version.
+\bibitem{BRS} \'E.~Bouchet, A.~F.~Ram\'irez and C.~Sabot, \emph{Sharp ellipticity conditions for ballistic behavior of random walks in random environment}, Bernoulli \textbf{22} (2016), 969--994. \href{https://arxiv.org/abs/1310.6281}{arXiv:1310.6281}. Numbering refers to the arXiv version.
+\bibitem{ES} N.~Enriquez and C.~Sabot, \emph{Random walks in a Dirichlet environment}, Electron. J. Probab. \textbf{11} (2006), 802--816. \href{https://arxiv.org/abs/math/0503713}{arXiv:math/0503713}.
+\bibitem{PS} A.~Perrel and C.~Sabot, \emph{Invariant measure for the process viewed from the particle for 2D random walks in Dirichlet environment}, preprint, 2025. \href{https://arxiv.org/abs/2501.06767}{arXiv:2501.06767}.
+\bibitem{Pou} R.~Poudevigne-Auboiron, \emph{Limit theorem for sub-ballistic random walks in Dirichlet environment in dimension $d\ge3$}, Electron. J. Probab. \textbf{29} (2024), 1--66. \href{https://arxiv.org/abs/1909.03866}{arXiv:1909.03866}. Numbering refers to the arXiv version.
+\bibitem{Sab13} C.~Sabot, \emph{Random Dirichlet environment viewed from the particle in dimension $d\ge3$}, Ann. Probab. \textbf{41} (2013), 722--743. \href{https://arxiv.org/abs/1007.2565}{arXiv:1007.2565}.
+\bibitem{STrev} C.~Sabot and L.~Tournier, \emph{Reversed Dirichlet environment and directional transience of random walks in Dirichlet environment}, Ann. Inst. Henri Poincar\'e Probab. Stat. \textbf{47} (2011), 1--8. \href{https://arxiv.org/abs/0905.3917}{arXiv:0905.3917}.
+\bibitem{ST} C.~Sabot and L.~Tournier, \emph{Random walks in Dirichlet environment: an overview}, Ann. Fac. Sci. Toulouse Math. (6) \textbf{26} (2017), 463--509. \href{https://arxiv.org/abs/1601.08219}{arXiv:1601.08219}. Numbering refers to the arXiv version.
+\bibitem{SZ} A.-S.~Sznitman and M.~Zerner, \emph{A law of large numbers for random walks in random environment}, Ann. Probab. \textbf{27} (1999), 1851--1869. \href{https://doi.org/10.1214/aop/1022874818}{doi:10.1214/aop/1022874818}.
+\bibitem{Tou} L.~Tournier, \emph{Integrability of exit times and ballisticity for random walks in Dirichlet environment}, Electron. J. Probab. \textbf{14} (2009), 431--451. \href{https://arxiv.org/abs/0801.2875}{arXiv:0801.2875}. Numbering refers to the arXiv version.
+\bibitem{Tdir} L.~Tournier, \emph{Asymptotic direction of random walks in Dirichlet environment}, Ann. Inst. Henri Poincar\'e Probab. Stat. \textbf{51} (2015), 716--726. \href{https://arxiv.org/abs/1205.6199}{arXiv:1205.6199}.
+\bibitem{Zer} M.~P.~W.~Zerner, \emph{A non-ballistic law of large numbers for random walks in i.i.d.\ random environment}, Electron. Comm. Probab. \textbf{7} (2002), 191--197. \href{https://doi.org/10.1214/ECP.v7-1060}{doi:10.1214/ECP.v7-1060}.
+\bibitem{BrainFramework} Y.~Shmalo, \emph{Brain Framework: description of the method}, 2026. \url{https://github.com/yspennstate/brain-framework-public}.
+\bibitem{MathBrainPaper} Y.~Shmalo, \emph{Math Brain: shared, auditable memory for multi-agent mathematical research}, 2026. \url{https://doi.org/10.5281/zenodo.24156239}.
+\bibitem{MathBrainRepo} Y.~Shmalo, \emph{Math research brain: description of the method with a worked example}, 2026. \url{https://github.com/yspennstate/math-brain-public}.
+\end{thebibliography}
+
+\section*{Table of notation}
+\renewcommand{\arraystretch}{1.2}
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.3\textwidth}>{\raggedright\arraybackslash}p{0.55\textwidth}l@{}}
+\toprule
+Symbol & Meaning & Section\\
+\midrule
+\endhead
+$\alpha_i$, $\beta_i$ & weights of the steps $e_i$ and $-e_i$ & 1\\
+$\omega$, $\Pp$, $P^\omega$, $\Pa$, $\Ea$ & environment, its law, quenched and annealed laws & 1\\
+$s_i$, $S$, $\kappa$, $\delta$ & $\alpha_i+\beta_i$, their sum, trapping parameter, drift of the weights & 1\\
+$h$, $T_L$, $M_n$ & level function, hitting time of level $L$, highest level up to time $n$ & 1\\
+$F_j$, $K_i$, $C$, $I$ & constants of Theorem~\ref{main}, set of the strongest axes & 1\\
+$\Pa_\lambda$, $v_\lambda$, $\Phi$ & annealed law for weights times $\lambda$, speed, $(1-e^{-u})/u$ & 1\\
+$(a)_r$, $F(c,c',t)$, $H_r$ & rising factorial, Gauss sum, the sum of Lemma~\ref{moment} & 2\\
+$o$, $y_j$, $z_j$, $D_i(o)$, $Z_{k,i}$ & entrance point, neighbours, edges and count of Lemma~\ref{count} & 2\\
+$Y_k$, $m(\lambda)$, $c_*$ & sum of counts at level $k$, its mean, tail constant & 3\\
+$x,y,w,z$, $n$, $\varrho$ & vertices of a mark, earlier steps from $w$, weight of a mark & 4\\
+$R_{N,i}$, $C_N$ & expected weight of the marks, improved constants & 4\\
+\bottomrule
+\end{longtable}
+\end{document}
